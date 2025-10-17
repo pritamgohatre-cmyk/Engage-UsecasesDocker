@@ -1,0 +1,324 @@
+{
+  "info": {
+    "name": "Success Story Refiner API-Only",
+    "description": "Complete API test collection for the API-only Success Story Refiner application",
+    "version": "2.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check API health status and configuration"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Main Refine API - Style 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Our team successfully implemented a new customer support chatbot system. Initially, our customer service was overwhelmed with repetitive questions, causing long wait times and frustrated customers. We decided to develop an AI-powered chatbot using Python and machine learning. The team worked for 3 months to build, test, and deploy the system. After implementation, we reduced response time by 80% and improved customer satisfaction scores from 3.2 to 4.8 out of 5. The system now handles 70% of inquiries automatically, allowing our human agents to focus on complex issues.\",\n  \"template_choice\": \"style1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Main refine endpoint using Style 1 (Situation-Task-Action-Result)"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Main Refine API - Style 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Before: Manual deployment process took 4 hours and was error-prone with 30% failure rate. After: Implemented CI/CD pipeline that deploys in 15 minutes with zero errors and automated testing. Impact: Team productivity increased 300% and deployment confidence is at an all-time high with 99.9% success rate.\",\n  \"template_choice\": \"style2\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Main refine endpoint using Style 2 (Before-After-Impact)"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Main Refine API - Style 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Developed internal API documentation system that reduced support tickets by 70% and improved developer onboarding time by 50%. The system includes interactive examples and real-time testing capabilities. Check out the live demo at https://api-docs.company.com and the GitHub repository at https://github.com/company/api-docs for implementation details.\",\n  \"template_choice\": \"style3\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Main refine endpoint using Style 3 (Situation + Links)"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Style 1 Direct Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Our team migrated legacy systems to cloud infrastructure, reducing operational costs by 40% and improving system reliability. The migration took 6 months and involved training 50+ developers on new technologies. We successfully moved 200+ applications to AWS with zero downtime.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/style1",
+          "host": ["{{base_url}}"],
+          "path": ["style1"]
+        },
+        "description": "Direct Style 1 endpoint (Situation-Task-Action-Result)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Style 2 Direct Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"We implemented automated testing in our development workflow. Before this change, manual testing took 3 days per release and had a 15% error rate. Now we can test and release multiple times per day with 99% accuracy and confidence in our deployments.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/style2",
+          "host": ["{{base_url}}"],
+          "path": ["style2"]
+        },
+        "description": "Direct Style 2 endpoint (Before-After-Impact)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Style 3 Direct Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Created a monitoring dashboard that provides real-time insights into system performance and helps prevent outages. The dashboard shows critical metrics and sends automated alerts when thresholds are exceeded. You can view the live dashboard at https://monitoring.company.com and learn more about our monitoring strategy at https://blog.company.com/monitoring-best-practices.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/style3",
+          "host": ["{{base_url}}"],
+          "path": ["style3"]
+        },
+        "description": "Direct Style 3 endpoint (Situation + Links)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Error Test - Invalid Template",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"This is a valid story but with an invalid template choice to test error handling.\",\n  \"template_choice\": \"invalid_style\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Test error handling for invalid template choice"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Error Test - Story Too Short",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Short story\",\n  \"template_choice\": \"style1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Test error handling for story that's too short"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Error Test - Empty Story",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"\",\n  \"template_choice\": \"style1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/refine",
+          "host": ["{{base_url}}"],
+          "path": ["refine"]
+        },
+        "description": "Test error handling for empty story"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
